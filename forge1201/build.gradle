@@ -1,0 +1,68 @@
+// EasyTier MC - Forge 1.20.1 loader module (independent Gradle 8.8 / ForgeGradle 6 build).
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '6.0.54'
+}
+
+version = mod_version
+group = mod_group_id
+base { archivesName = "easytier-mc-forge-${minecraft_version}" }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+java { withSourcesJar() }
+
+minecraft {
+    mappings channel: 'official', version: minecraft_version
+    copyIdeResources = true
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'info'
+            mods {
+                easytier {
+                    source sourceSets.main
+                }
+            }
+        }
+        client { }
+        server { args '--nogui' }
+    }
+}
+
+repositories {
+    maven { url = 'https://maven.minecraftforge.net/' }
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+}
+
+// Bundle the pure-Java common sources into this module so dev runs and the reobfuscated jar contain them.
+sourceSets.main.java.srcDir project.file('../common/src/main/java')
+
+processResources {
+    filesMatching('META-INF/mods.toml') {
+        // mods.toml uses ${file.jarVersion}; provide it for Groovy template expansion.
+        expand project.properties + [file: [jarVersion: project.version]]
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+jar {
+    manifest {
+        attributes([
+            'Specification-Title'    : 'easytier',
+            'Specification-Vendor'   : 'EasyTierMC',
+            'Specification-Version'  : '1',
+            'Implementation-Title'   : 'EasyTier MC',
+            'Implementation-Version' : project.version,
+            'Implementation-Vendor'  : 'EasyTierMC'
+        ])
+    }
+    finalizedBy 'reobfJar'
+}

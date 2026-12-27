@@ -1,0 +1,10 @@
+// EasyTier MC - common module
+// Pure Java library with NO Minecraft/Forge dependencies.
+// This module is platform-independent and portable across loaders
+// (Forge / Fabric / NeoForge) and can be unit-tested standalone.
+
+archivesBaseName = 'easytier-mc-common'
+
+dependencies {
+    // No external dependencies - uses only the JDK (Java 17).
+}

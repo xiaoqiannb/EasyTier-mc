@@ -1,0 +1,28 @@
+import org.gradle.api.artifacts.repositories.MavenArtifactRepository
+
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+    }
+}
+
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+rootProject.name = "easytier-mc-neoforge"
+
+// ModDevGradle adds the primary NeoForged Maven host (maven.neoforged.net)
+// itself. On networks where that host is unreachable, reuse NeoForged's
+// official CDN mirror (which serves both /releases and /mojang-meta).
+// Can be turned off with -Deasytier.useNeoForgedCdn=false.
+if (!"false".equalsIgnoreCase(providers.systemProperty("easytier.useNeoForgedCdn").getOrElse("true"))) {
+    gradle.beforeProject { project ->
+        project.repositories.all { repo ->
+            if (repo instanceof MavenArtifactRepository && repo.url != null
+                    && "maven.neoforged.net".equalsIgnoreCase(repo.url.host)) {
+                repo.url = repo.url.toString().replace("https://maven.neoforged.net/", "https://neoforged.forgecdn.net/")
+            }
+        }
+    }
+}

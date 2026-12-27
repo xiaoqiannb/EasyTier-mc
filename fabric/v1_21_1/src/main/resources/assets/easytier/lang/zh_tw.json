@@ -1,0 +1,23 @@
+{
+  "easytier.button.edit_config": "編輯 EasyTier 設定",
+  "easytier.button.edit_config.tooltip": "以系統文字編輯器開啟 EasyTier 設定檔：",
+  "easytier.panel.title": "EasyTier",
+  "easytier.panel.waiting": "正在連線...",
+  "easytier.panel.empty": "找不到裝置",
+  "easytier.panel.reloading": "正在套用新設定...",
+  "easytier.panel.reloaded": "設定已更新",
+  "easytier.panel.started": "已啟動 EasyTier",
+  "easytier.panel.stopped": "已停止 EasyTier",
+  "easytier.panel.rolled_back": "新設定無效，已還原上一份",
+  "easytier.panel.reload_failed": "設定更新失敗",
+  "easytier.panel.more": "還有 %s 台未顯示",
+  "easytier.device.unnamed": "未命名裝置",
+  "easytier.download.downloading": "正在下載 EasyTier 核心 %s",
+  "easytier.download.extracting": "正在安裝 EasyTier 核心 %s",
+  "easytier.download.unknown": "正在連線下載鏡像…",
+  "easytier.download.unpacking": "正在解壓縮檔案…",
+  "easytier.issue.admin_required.title": "需要管理員權限",
+  "easytier.issue.admin_required.body": "建立虛擬網卡和新增防火牆規則需要管理員權限。請結束遊戲，右鍵啟動器或啟動指令碼，選擇「以管理員身分執行」後重新開啟遊戲。",
+  "easytier.issue.elevation_declined.title": "已取消管理員授權",
+  "easytier.issue.elevation_declined.body": "Windows 未允許 EasyTier 建立虛擬網卡和防火牆規則。請重新啟動遊戲，並在跳出的提示中點選「是」。"
+}

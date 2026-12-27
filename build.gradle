@@ -1,0 +1,26 @@
+// EasyTier MC - root build script
+// Common java configuration for all subprojects. ForgeGradle is applied
+// (with its own buildscript classpath) inside the `forge` subproject.
+
+subprojects {
+    apply plugin: 'java'
+    apply plugin: 'maven-publish'
+
+    group = mod_group
+    version = mod_version
+
+    java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+    repositories {
+        mavenCentral()
+        maven { url = 'https://maven.minecraftforge.net' }
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+    }
+
+    java {
+        withSourcesJar()
+    }
+}

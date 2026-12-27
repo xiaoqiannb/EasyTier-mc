@@ -1,0 +1,23 @@
+{
+  "easytier.button.edit_config": "Edit EasyTier Config",
+  "easytier.button.edit_config.tooltip": "Open the EasyTier configuration file in your text editor:",
+  "easytier.panel.title": "EasyTier",
+  "easytier.panel.waiting": "Connecting...",
+  "easytier.panel.empty": "No devices found",
+  "easytier.panel.reloading": "Applying configuration...",
+  "easytier.panel.reloaded": "Configuration applied",
+  "easytier.panel.started": "EasyTier started",
+  "easytier.panel.stopped": "EasyTier stopped",
+  "easytier.panel.rolled_back": "New config rejected, previous restored",
+  "easytier.panel.reload_failed": "Config reload failed",
+  "easytier.panel.more": "+%s more",
+  "easytier.device.unnamed": "Unnamed device",
+  "easytier.download.downloading": "Downloading EasyTier core %s",
+  "easytier.download.extracting": "Installing EasyTier core %s",
+  "easytier.download.unknown": "connecting to the download mirror…",
+  "easytier.download.unpacking": "unpacking the archive…",
+  "easytier.issue.admin_required.title": "Administrator permission needed",
+  "easytier.issue.admin_required.body": "Windows did not allow EasyTier to create its virtual adapter. Quit the game, right-click your launcher and select Run as administrator, then start the game again.",
+  "easytier.issue.elevation_declined.title": "Administrator permission declined",
+  "easytier.issue.elevation_declined.body": "EasyTier needs administrator permission to create the virtual adapter and its firewall rules. Restart the game and choose Yes in the Windows prompt."
+}

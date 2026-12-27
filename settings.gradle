@@ -1,0 +1,4 @@
+rootProject.name = 'easytier-mc'
+
+include 'common'
+include 'forge'

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "easytier",
+  "version": "${version}",
+  "name": "EasyTier MC",
+  "description": "Embeds the EasyTier P2P VPN core into Minecraft so modpack players can join each other's LAN without installing a separate client.",
+  "authors": ["EasyTierMC"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.easytier.mc.fabric.EasyTierFabricClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.14",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

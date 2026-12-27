@@ -1,0 +1,34 @@
+modLoader="javafml"
+loaderVersion="[40,)"
+license="MIT"
+
+[[mods]]
+modId="easytier"
+version="${file.jarVersion}"
+displayName="EasyTier MC"
+authors="EasyTierMC"
+description='''
+Embeds the EasyTier P2P VPN client into Minecraft so players in a modpack can
+form a virtual LAN and join each other's worlds across networks.
+
+The EasyTier core binary is downloaded automatically (with mirror fallback) into
+config/easytier/ and managed as a child process. The network config
+(config/easytier/network.toml) is edited directly with the system text editor,
+opened from the "Edit EasyTier Config" button on the title screen; changes take
+effect after a game restart. Physical clients auto-start the VPN once loading
+finishes and show the devices in the virtual LAN on the title screen.
+'''
+
+[[dependencies.easytier]]
+    modId="forge"
+    mandatory=true
+    versionRange="[40,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.easytier]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.18.2,1.19)"
+    ordering="NONE"
+    side="BOTH"

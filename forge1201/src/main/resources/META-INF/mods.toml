@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="easytier"
+version="${file.jarVersion}"
+displayName="EasyTier MC"
+authors="EasyTierMC"
+description="Embeds the EasyTier P2P VPN core into Minecraft so modpack players can join each other's LAN without installing a separate client."
+
+[[dependencies.easytier]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.easytier]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"

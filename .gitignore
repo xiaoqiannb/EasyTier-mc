@@ -1,0 +1,38 @@
+# Gradle
+.gradle/
+build/
+run/
+out/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+bin/
+
+# Temporary scaffolding / tooling (not part of the mod)
+.mdk/
+.nettest/
+.probe/
+.fwtest/
+
+# Runtime output
+forge/run/
+logs/
+*.log
+*.tmp
+
+# JVM crash dumps / profiles
+hs_err_pid*
+replay_pid*
+*.hprof
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*~

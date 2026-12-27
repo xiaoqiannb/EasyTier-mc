@@ -1,0 +1,45 @@
+// EasyTier MC - Fabric 1.18.2 client module.
+dependencies {
+    minecraft 'com.mojang:minecraft:1.18.2'
+    mappings loom.officialMojangMappings()
+    modImplementation 'net.fabricmc:fabric-loader:0.15.11'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.77.0+1.18.2'
+}
+
+base {
+    archivesName = 'easytier-mc-fabric-1.18.2'
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(17)
+    withSourcesJar()
+}
+
+loom {
+    runs {
+        client {
+            client()
+            setConfigName('EasyTier Fabric 1.18.2 Client')
+            ideConfigGenerated(false)
+            runDir 'run'
+        }
+        server {
+            server()
+            setConfigName('EasyTier Fabric 1.18.2 Server')
+            ideConfigGenerated(false)
+            runDir 'run'
+        }
+    }
+}
+
+// Shared loader-independent + Fabric glue sources (pure Java, no extra deps).
+sourceSets.main.java.srcDir project.file('../../fabric-shared/src/main/java')
+// 1.18.2 entry point + overlay (PoseStack-based rendering).
+sourceSets.main.java.srcDir project.file('../../fabric-1.18.2/src/main/java')
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand version: project.version
+    }
+}

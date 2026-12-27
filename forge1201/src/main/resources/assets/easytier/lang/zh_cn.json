@@ -1,0 +1,23 @@
+{
+  "easytier.button.edit_config": "编辑 EasyTier 配置",
+  "easytier.button.edit_config.tooltip": "用系统文本编辑器打开 EasyTier 配置文件：",
+  "easytier.panel.title": "EasyTier",
+  "easytier.panel.waiting": "正在连接...",
+  "easytier.panel.empty": "未发现设备",
+  "easytier.panel.reloading": "正在应用新配置...",
+  "easytier.panel.reloaded": "配置已更新",
+  "easytier.panel.started": "已启动 EasyTier",
+  "easytier.panel.stopped": "已停止 EasyTier",
+  "easytier.panel.rolled_back": "新配置无效，已恢复上一份",
+  "easytier.panel.reload_failed": "配置更新失败",
+  "easytier.panel.more": "还有 %s 台未显示",
+  "easytier.device.unnamed": "未命名设备",
+  "easytier.download.downloading": "正在下载 EasyTier 核心 %s",
+  "easytier.download.extracting": "正在安装 EasyTier 核心 %s",
+  "easytier.download.unknown": "正在连接下载镜像…",
+  "easytier.download.unpacking": "正在解压文件…",
+  "easytier.issue.admin_required.title": "需要管理员权限",
+  "easytier.issue.admin_required.body": "创建虚拟网卡和添加防火墙规则需要管理员权限。请退出游戏，右键启动器或启动脚本，选择“以管理员身份运行”后重新打开游戏。",
+  "easytier.issue.elevation_declined.title": "已取消管理员授权",
+  "easytier.issue.elevation_declined.body": "Windows 未允许 EasyTier 创建虚拟网卡和防火墙规则。请重新启动游戏，并在弹出的提示中点击“是”。"
+}

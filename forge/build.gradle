@@ -1,0 +1,72 @@
+// EasyTier MC - Forge 1.18.2 loader module
+// Depends on the `common` module (pure Java, no MC deps) and bundles its
+// classes into the final mod jar so the jar is self-contained.
+
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net' }
+        mavenCentral()
+    }
+    dependencies {
+        classpath group: 'net.minecraftforge.gradle', name: 'ForgeGradle', version: '5.1.+', changing: true
+    }
+}
+
+apply plugin: 'net.minecraftforge.gradle'
+
+// Final artifact: build/libs/easytier-mc-forge-1.18.2-<mod_version>.jar
+archivesBaseName = "easytier-mc-forge-${minecraft_version}"
+
+minecraft {
+    mappings channel: 'official', version: mappings_version
+
+    runs {
+        client {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
+            mods {
+                easytier {
+                    source sourceSets.main
+                }
+            }
+        }
+        server {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
+            mods {
+                easytier {
+                    source sourceSets.main
+                }
+            }
+        }
+    }
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.18.2-40.2.0'
+}
+
+// Compile common's pure-Java sources as part of this module. ForgeGradle's dev
+// runs (runClient / runServer) only expose `sourceSets.main` output as the mod,
+// so classes from a separate `project(':common')` jar are invisible to them at
+// runtime. Compiling the same sources here puts them into this module's own
+// output, which both the dev runs and the jar task use.
+sourceSets.main.java.srcDir project(':common').file('src/main/java')
+
+// Reobfuscate the mod jar for production.
+// Implementation-Version is required: mods.toml uses version="${file.jarVersion}".
+jar {
+    manifest {
+        attributes([
+            'Specification-Title'    : 'easytier',
+            'Specification-Vendor'   : 'EasyTierMC',
+            'Specification-Version'  : '1',
+            'Implementation-Title'   : 'EasyTier MC',
+            'Implementation-Version' : project.version,
+            'Implementation-Vendor'  : 'EasyTierMC'
+        ])
+    }
+    finalizedBy('reobfJar')
+}
