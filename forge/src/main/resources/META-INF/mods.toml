@@ -15,8 +15,9 @@ The EasyTier core binary is downloaded automatically (with mirror fallback) into
 config/easytier/ and managed as a child process. The network config
 (config/easytier/network.toml) is edited directly with the system text editor,
 opened from the "Edit EasyTier Config" button on the title screen; changes take
-effect after a game restart. Physical clients auto-start the VPN once loading
-finishes and show the devices in the virtual LAN on the title screen.
+effect automatically within about 1 to 2 seconds after saving. Physical clients
+auto-start the VPN once loading finishes and show the devices in the virtual
+LAN on the title screen.
 '''
 
 [[dependencies.easytier]]
